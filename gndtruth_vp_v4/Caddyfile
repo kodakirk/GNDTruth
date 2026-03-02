@@ -1,0 +1,33 @@
+{$DOMAIN_NAME} {
+    # Enable HTTPS with automatic certificates
+    tls {$EMAIL}
+
+    # Reverse proxy to backend API
+    handle /api/* {
+        uri strip_prefix /api
+        reverse_proxy localhost:8000
+    }
+
+    # Security headers
+    header {
+        # Enable HSTS
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        # Prevent clickjacking
+        X-Frame-Options "SAMEORIGIN"
+        # XSS protection
+        X-Content-Type-Options "nosniff"
+        # Referrer policy
+        Referrer-Policy "strict-origin-when-cross-origin"
+        # Content Security Policy
+        Content-Security-Policy "default-src 'self'; connect-src 'self' https://*.pages.dev; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net;"
+    }
+
+    # Enable Gzip compression
+    encode gzip
+    
+    # Log all requests
+    log {
+        output file /var/log/caddy/access.log
+        format json
+    }
+}

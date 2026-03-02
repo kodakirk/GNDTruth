@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GNDTruth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #FE5C00 0%, #000000 50%, #757575 100%);
+        }
+        .chat-container {
+            height: calc(100vh - 200px);
+        }
+        .message-input {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center">
+                <div class="gradient-bg rounded-lg p-2 mr-2">
+                    <i data-feather="bar-chart-2" class="text-white"></i>
+                </div>
+                <span class="text-xl font-bold text-gray-800">GNDTruth</span>
+            </a>
+            <nav>
+                <a href="#" class="px-4 py-2 text-gray-600 hover:text-gray-900">Log in</a>
+                <a href="#" class="px-4 py-2 bg-gray-900 text-white rounded-md hover:bg-gray-700">Sign up</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto text-center mb-12" data-aos="fade-up">
+            <h1 class="text-3xl font-bold text-gray-600 mb-3">ANALYZE ACADEMIC PAPERS</h1>
+            <p class="text-lg text-gray-600">through citation network analysis to determine scientific consensus</p>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden chat-container mb-6">
+            <!-- Chat Header -->
+            <div class="bg-gray-50 px-6 py-4 border-b flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="gradient-bg rounded-full p-2 mr-3">
+                        <i data-feather="bar-chart-2" class="text-white"></i>
+                    </div>
+                    <span class="font-medium text-gray-600">ANALYZE CITATIONS</span>
+                </div>
+                <div class="text-sm text-gray-400">
+                    <i data-feather="info" class="inline mr-1"></i>
+                    <span>This analysis won't appear in history</span>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="p-6 h-full overflow-y-auto">
+                <div class="flex justify-center items-center h-full">
+                    <div class="text-center">
+                        <div class="gradient-bg rounded-full p-4 inline-block mb-4">
+                            <i data-feather="bar-chart-2" class="text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-medium text-gray-600 mb-2">SEARCH</h3>
+                        <p class="text-gray-500 max-w-md mx-auto">Paper ID (arXiv ID or DOI)
+
+</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="border-t p-4">
+                <div class="relative message-input">
+                    <input type="text" placeholder="Message GNDTruth..." class="w-full p-4 pr-16 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <div class="absolute right-3 top-3 flex space-x-2">
+                        <button class="p-2 text-gray-500 hover:text-gray-700 rounded-full hover:bg-gray-100">
+                            <i data-feather="paperclip"></i>
+                        </button>
+                        <button class="p-2 text-gray-500 hover:text-gray-700 rounded-full hover:bg-gray-100">
+                            <i data-feather="search"></i>
+                        </button>
+                        <button class="p-2 text-gray-500 hover:text-gray-700 rounded-full hover:bg-gray-100">
+                            <i data-feather="mic"></i>
+                        </button>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-2 text-center">
+                    By messaging GNDTruth, you agree to our <a href="#" class="text-blue-500 hover:underline">Terms</a> and have read our <a href="#" class="text-blue-500 hover:underline">Privacy Policy</a>.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        feather.replace();
+    </script>
+</body>
+</html>
