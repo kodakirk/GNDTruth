@@ -1,0 +1,6 @@
+streamlit==1.37.1
+requests==2.32.3
+pyvis==0.3.2
+extra-streamlit-components==0.1.60  # For better UI components
+pandas>=2.0.0  # For data manipulation and charting
+plotly>=5.0.0  # For interactive scatter plots
